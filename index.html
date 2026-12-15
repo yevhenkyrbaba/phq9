@@ -254,13 +254,13 @@ function question(){
  const initial=extra?impact:answers[pos];
  function needsImpactAfterEdit(){return reviewing&&!extra&&initial===0&&answers[pos]>0&&summary(answers).score===answers[pos]&&!valid(impact)}
  const title=extra?'Наскільки через це вам стало важче працювати, виконувати домашні справи чи спілкуватися з іншими людьми?':items[pos];
- const hint=extra?'Ця відповідь не додає балів. Її можна пропустити.':'Як часто це турбувало вас за попередні два тижні?';
+ const hint=extra?'':'<p class="small" id="hint">Як часто це турбувало вас за попередні два тижні?</p>';
  render(`<div class="small" id="status"></div>
  <progress max="9" aria-label="Кількість відповідей на дев’ять запитань"></progress>
  <div class="small">${extra?'Додаткове запитання · За бажанням':'Запитання '+(pos+1)+' із 9'}</div>
  <h1 class="question" id="prompt">${title}</h1>
- <p class="small" id="hint">${hint}</p>
- <div class="options" role="radiogroup" aria-labelledby="prompt" aria-describedby="hint"></div>
+ ${hint}
+ <div class="options" role="radiogroup" aria-labelledby="prompt"${extra?'':' aria-describedby="hint"'}></div>
  <div role="alert" id="notice"></div>
  <nav><button id="prev">${reviewing?'Скасувати':'← Назад'}</button><button class="primary" id="next" disabled>Далі →</button></nav>
  ${extra?'<button class="link" id="skip">Пропустити запитання</button><br>':''}
