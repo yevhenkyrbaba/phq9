@@ -99,13 +99,123 @@ dialog{max-height:90vh;overflow:auto}
 .printContacts{display:none}
 @media(max-width:410px){.reach .action{flex-basis:100%}.plan h2{font-size:18px}.finding{margin-top:16px}}
 @media print{.printContacts{display:block}.reach{display:none}.referral{padding-top:8px;margin-top:8px}.plan h2{font-size:14pt}.observed{font-size:11pt}}
+
+#stepHelp{display:none}
+/* На екранах запитань навігація залишається доступною під час прокручування. */
+@media screen{
+ .taking nav{
+  position:sticky;bottom:0;z-index:2;background:var(--paper);
+  padding-bottom:max(10px,env(safe-area-inset-bottom,0px));
+ }
+ .taking .options label,.taking #notice{scroll-margin-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+ .taking .options input{scroll-margin-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+ .taking #notice:empty{display:none}
+}
+@media screen and (max-width:1024px),screen and (max-height:900px){
+ .taking{padding-inline:clamp(8px,2.5vw,16px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ .taking header{padding:2px 4px;border:0;gap:6px}
+ .taking #help{min-height:44px;font-size:.8125rem}
+ .taking .flow{display:flex;flex-direction:column;max-height:100vh;max-height:100dvh}
+ .taking header{flex:none}
+ .taking main{display:flex;flex-direction:column;min-height:0;margin:0}
+ .taking footer{margin-top:18px}
+ .taking article{
+  --pad:clamp(12px,3.6vw,24px);
+  --gap:clamp(7px,1.55vh,16px);
+  --gap:clamp(7px,1.55dvh,16px);
+  display:flex;flex-direction:column;min-height:0;padding:0;border-radius:16px;
+ }
+ .taking .step-pane{
+  min-height:0;overflow-y:auto;padding:var(--gap) var(--pad);scroll-padding-block:6px;
+  border-radius:16px 16px 0 0
+ }
+ .taking .step-info{display:flex;align-items:center;gap:14px}
+ .taking #status{display:none}
+ .taking .step-number{order:-1;font-size:.875rem;line-height:1.3;font-weight:600}
+ .taking progress{width:0;min-width:0;flex:1;height:8px;margin:0}
+ .taking #prompt{
+  font-size:clamp(1.1875rem,5.8vw,1.625rem);line-height:1.2;
+  margin:var(--gap) 0 0;text-wrap:wrap;letter-spacing:-.01em
+ }
+ .taking #hint{line-height:1.32;margin:8px 0 0;font-size:.9375rem}
+ .taking .options{gap:clamp(6px,1vh,10px);margin-top:var(--gap)}
+ .taking .options label{
+  font-size:1rem;line-height:1.25;padding:7px 12px;gap:10px;
+  min-height:clamp(46px,7vh,56px);min-height:clamp(46px,7dvh,56px);
+ }
+ .taking .options input{width:20px;height:20px}
+ .taking nav{
+  position:static;flex:none;margin:0;
+  padding:9px var(--pad) max(10px,env(safe-area-inset-bottom,0px));
+  display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+  gap:10px;border-radius:0 0 16px 16px
+ }
+ .taking nav button{padding:8px 4px;font-size:1rem;line-height:1.25;min-height:48px;min-width:0}
+ .taking #next{font-weight:600}
+ .taking .options label,.taking .options input,.taking #notice{scroll-margin:0}
+ .taking .safety{padding:12px;margin:12px 0 0;font-size:1rem;line-height:1.36}
+ .taking .safety p{margin-bottom:8px}
+ .taking .safety p:last-child{margin-bottom:0}
+}
+@media screen and (max-height:680px){
+ .taking header{padding-block:0}
+ .taking article{--gap:8px;--pad:12px}
+ .taking #prompt{font-size:1.1875rem;line-height:1.18}
+ .taking #hint{margin-top:6px;font-size:.875rem}
+ .taking .options{gap:6px}
+ .taking .options label{min-height:44px;padding:5px 9px;gap:8px}
+ .taking nav{padding-top:7px;padding-bottom:max(7px,env(safe-area-inset-bottom,0px))}
+ .taking nav button{min-height:44px}
+}
+@media screen and (max-width:539px) and (max-height:565px){
+ .taking .options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .taking .options label{font-size:.9375rem;padding:5px 6px;gap:6px}
+ .taking .options input{width:18px;height:18px}
+}
+/* У горизонтальній орієнтації розташовуємо відповіді поруч із запитанням. */
+@media screen and (min-width:540px) and (max-height:530px){
+ .taking .step-pane{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:16px;grid-auto-rows:max-content}
+ .taking .step-info,.taking #notice{grid-column:1/-1}
+ .taking .step-text{grid-column:1}
+ .taking #prompt{font-size:1.125rem}
+ .taking .options{grid-column:2;align-self:start}
+ .taking .options label{font-size:.9375rem}
+ .taking nav{grid-template-columns:1fr 1fr}
+}
+@media screen and (max-width:539px) and (max-height:490px),screen and (min-width:540px) and (max-height:365px){
+ .taking header{display:none}
+ .taking #stepHelp{display:block;min-height:44px;padding-inline:3px;font-weight:500}
+ .taking .step-info{min-height:44px;gap:9px}
+ .taking .step-pane{padding-top:0}
+ .taking #prompt,.taking .options{margin-top:4px}
+ .taking #prompt{font-size:1.125rem}
+}
+@media screen and (min-width:540px) and (max-height:350px){
+ .taking .step-pane{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;grid-template-rows:auto 1fr}
+ .taking .step-text{grid-column:1;grid-row:1/3;align-self:start;padding-top:4px}
+ .taking .step-info{grid-column:2;grid-row:1}
+ .taking .step-number{font-size:.8125rem}
+ .taking .options{grid-row:2}
+ .taking .options{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .taking .options label{font-size:.9375rem;padding:4px;gap:4px}
+ .taking .options input{width:17px;height:17px}
+ .taking #prompt{font-size:1.0625rem}
+}
+@media screen and (min-width:540px) and (max-height:285px){
+ .taking #prompt{font-size:1rem}
+ .taking article{--pad:8px}
+ .taking .options label{font-size:.875rem}
+ .taking .safety{margin-top:6px;font-size:.9375rem;line-height:1.25}
+}
 </style>
 </head>
 <body>
+<div class="flow">
 <header><span><i class="mark" aria-hidden="true"></i>Пауза для себе</span><button class="link" id="help">Потрібна допомога?</button></header>
 <main id="app">
 <noscript>Для проходження PHQ-9 увімкніть JavaScript або відкрийте <a href="https://multiculturalmentalhealth.ca/wp-content/uploads/2019/07/PHQ9_Ukrainian-for-Ukraine.pdf">український бланк</a>. Якщо ви відчуваєте, що можете зараз завдати собі шкоди, негайно викличте екстрену медичну допомогу. В Україні телефонуйте <a href="tel:103">103</a> або <a href="tel:112">112</a>. Так само дійте, якщо вам раптово стало важко дихати або з’явився сильний біль у грудях.</noscript>
 </main>
+</div>
 <footer>Євген Кирбаба · психолог-практик<br><span>Відповіді залишаються в пам’яті цієї вкладки. Сторінка не передає їх на сервер чи психологу. Після оновлення сторінки вони зникають. Збережений PDF залишається на вашому пристрої.</span></footer>
 <dialog id="dialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle">Підтримка</h2></dialog>
 <script>
@@ -224,7 +334,8 @@ function summary(values){
  return {score,band:bands.find(([min,max])=>score>=min&&score<=max),risk:values[8]>0};
 }
 function on(id,fn){document.getElementById(id).onclick=fn}
-function render(html){
+function render(html,taking=false){
+ if(document.body)document.body.classList.toggle('taking',taking);
  app.innerHTML='<article>'+html+'</article>';
  const title=$('article .safety')||$('h1');title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0);
 }
@@ -234,7 +345,8 @@ function popup(title,body,erase=false){
  if(erase)on('erase',()=>{modal.close();reset()});
  modal.showModal()
 }
-on('help',()=>popup('Де отримати допомогу',safety+psychiatrist));
+function showHelp(){popup('Де отримати допомогу',safety+psychiatrist)}
+on('help',showHelp);
 function exitForm(){popup('Завершити проходження?','<p>Ви повернетеся на початок. Усі введені відповіді буде видалено.</p>',true)}
 function reset(){answers=Array(9).fill(null);pos=0;impact=null;reviewing=false;home()}
 function home(){
@@ -255,14 +367,15 @@ function question(){
  function needsImpactAfterEdit(){return reviewing&&!extra&&initial===0&&answers[pos]>0&&summary(answers).score===answers[pos]&&!valid(impact)}
  const title=extra?'Наскільки через це вам стало важче працювати, виконувати домашні справи чи спілкуватися з іншими людьми?':items[pos];
  const hint=extra?'':'<p class="small" id="hint">Як часто це турбувало вас за попередні два тижні?</p>';
- render(`<div class="small" id="status"></div>
+ render(`<div class="step-pane"><div class="step-info"><div class="small" id="status"></div>
  <progress max="9" aria-label="Кількість відповідей на дев’ять запитань"></progress>
- <div class="small">${extra?'Додаткове запитання':'Запитання '+(pos+1)+' із 9'}</div>
- <h1 class="question" id="prompt">${title}</h1>
- ${hint}
+ <div class="small step-number">${extra?'Додаткове запитання':'Запитання '+(pos+1)+' із 9'}</div><button id="stepHelp" class="link">Допомога</button></div>
+ <div class="step-text"><h1 class="question" id="prompt">${title}</h1>
+ ${hint}</div>
  <div class="options" role="radiogroup" aria-labelledby="prompt"${extra?'':' aria-describedby="hint"'}></div>
- <div role="alert" id="notice"></div>
- <nav><button id="prev">${reviewing?'Скасувати':'← Назад'}</button><button class="primary" id="next" disabled>Далі →</button></nav>`);
+ <div role="alert" id="notice"></div></div>
+ <nav><button id="prev">${reviewing?'Скасувати':'← Назад'}</button><button class="primary" id="next" disabled>Далі →</button></nav>`,true);
+ on('stepHelp',showHelp);
  const options=extra?impactOptions:choices;
  options.forEach((labelText,i)=>{
   const label=document.createElement('label'), radio=document.createElement('input');
@@ -270,7 +383,16 @@ function question(){
   radio.onchange=()=>{
    if(extra)impact=i;else answers[pos]=i;
    refresh();
-   if(last&&i>0)$('#notice').scrollIntoView({block:'nearest'});
+   if(last&&i>0){
+    const notice=$('#notice'), pane=$('.step-pane');
+    if(pane && pane.scrollHeight>pane.clientHeight){
+     // Залишаємо видимим початок попередження навіть на дуже низькому екрані.
+     const offset=notice.getBoundingClientRect().top-pane.getBoundingClientRect().top;
+     pane.scrollTop+=Math.max(0,offset-4);
+    }else if(!pane || notice.getBoundingClientRect().bottom>window.innerHeight){
+     notice.scrollIntoView({block:'nearest'});
+    }
+   }
   };
   label.append(radio,document.createTextNode(labelText));$('.options').append(label)
  });
@@ -319,7 +441,7 @@ function report(){
  <p class="finding">${risk?'Незалежно від суми балів важливо сьогодні обговорити з лікарем думки про смерть або самоушкодження.':meaning(score,impact)}</p>
  ${observed(answers)}
  ${risk?'':plan}
- <p class="small">PHQ-9 показує, як часто виникали симптоми, але це не діагноз. Діагноз встановлює лікар після бесіди.</p><p class="small">Якщо ви відчуваєте, що можете зараз завдати собі шкоди, негайно викличте екстрену медичну допомогу. В Україні телефонуйте <a href="tel:103">103</a> або <a href="tel:112">112</a>. Так само дійте, якщо вам раптово стало важко дихати або з’явився сильний біль у грудях.</p>
+ <p class="small">PHQ-9 показує, як часто виникали симптоми, але це не діагноз. Діагноз встановлює лікар після бесіди.</p><p class="small">Якщо ви відчуваєте, що можете зараз завдати собі шкоди, негайно викличте екстрену медичну допомогу. В Україні телефонуйте <a href="tel:103">103</a> або <a href="tel:112">112</a>.</p>
  <div class="row noprint"><button class="primary" id="print">Друк або PDF</button><button id="clear">Очистити й завершити</button></div>
  <details class="small"><summary>Як розраховано результат і що означають бали?</summary><p>Кожен із дев’яти пунктів дає від 0 до 3 балів залежно від частоти симптому. Що більше проявів і що частіше вони виникали, то вища сума. Відповідь про щоденні справи допомагає обрати наступний крок і не змінює суму.</p>
  <p>Ваш підрахунок — ${answers.join(' + ')} = ${score}. Результат належить до діапазону ${low}–${high} балів.</p><ul class="bands">${scale}</ul></details>
