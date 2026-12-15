@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Українськомовний PHQ-9 для дорослих. Дев’ять запитань про останні два тижні, підсумок і поради щодо звернення по підтримку.">
+<title>PHQ-9 · Скринінг депресії · Пауза для себе</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#233f36;--green:#29553e;--muted:#536457;--line:#d4d9cb;--edge:#91a795;--soft:#eef0e6;--paper:#fffdf7}
+body{color:var(--ink);background:#f5f2e9;font:17px/1.65 system-ui,sans-serif;margin:0 auto;padding:0 18px;max-width:756px}
+header{padding:24px 0 14px;border-bottom:1px solid #c8c9bb;font-weight:650;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mark{display:inline-block;width:14px;height:14px;background:linear-gradient(transparent 50%,#907f50 50%);border:1px solid #907f50;border-radius:50%;margin:0 13px 0 1px;vertical-align:0}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+main{margin:28px 0}
+article{border:1px solid var(--line);background:var(--paper);padding:48px;border-radius:20px}
+h1,h2{font:500 35px/1.2 Georgia,serif;margin:12px 0 20px;overflow-wrap:anywhere;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,53px);letter-spacing:-.025em}
+h2{font-size:29px}
+p{margin:0 0 16px}
+p:last-child{margin:0}
+.small,footer,summary,.link{font:400 14px/1.65 system-ui,sans-serif;color:var(--muted)}
+footer{padding-bottom:30px}
+aside{background:var(--soft);padding:18px;border-radius:12px;margin:18px 0}
+aside strong{display:block;margin-bottom:10px}
+button,select,.action{font:inherit;line-height:1.65;border-radius:10px;border:1px solid var(--edge);color:#284535;background:var(--paper);padding:12px 18px;cursor:pointer;min-height:48px}
+button:not(:disabled):hover,.action:hover{background:var(--soft)}
+.action{display:inline-block;text-decoration:none}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:not(:disabled):hover{background:#1b412d}
+button:disabled{opacity:.5;cursor:default}
+button.link{padding:4px 0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+:focus-visible{outline:3px solid #956623;outline-offset:3px}
+[tabindex="-1"]:focus{outline:0}
+.row,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:23px}
+nav{padding-top:18px;border-top:1px solid var(--line);justify-content:space-between}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:24px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:12px}
+progress{display:block;accent-color:var(--green);width:100%;height:9px;margin:14px 0 8px}
+.question{font-size:clamp(27px,4vw,35px);letter-spacing:normal}
+.options{display:grid;gap:9px;margin-top:24px}
+.options label{display:flex;align-items:center;border:1px solid var(--edge);padding:12px 18px;border-radius:10px;gap:12px;cursor:pointer}
+.options label:hover{background:#f3f6ee}
+.options label:has(:checked){background:#e2ecdf;box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green)}
+input{accent-color:var(--green);width:18px;height:18px;margin:0;flex:none}
+.safety{background:#fbefdf;border-left:4px solid #9c592b;color:#583614}
+.safety a{color:inherit}
+dialog{padding:24px;max-width:min(92vw,550px);color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:16px}
+dialog::backdrop{background:#193a2b66}
+.score{font:500 56px/1 Georgia,serif}
+.bar{height:10px;margin:21px 0 10px;display:flex;gap:2px;position:relative}
+.bar span{flex:5;background:#d1e1ca;border-radius:3px}
+.bar span:nth-child(2){background:#abc9ab}.bar span:nth-child(3){background:#dfce98}
+.bar span:nth-child(4){background:#dfb081}.bar span:nth-child(5){flex:8;background:#bc826f}
+.bar i{position:absolute;width:5px;height:22px;top:-6px;background:var(--ink);box-shadow:0 0 0 2px var(--paper);border-radius:5px;transform:translateX(-50%)}
+[hidden]{display:none!important}
+@media(max-width:600px){
+body{font-size:16px;padding:0 14px}header{padding:16px 0 12px}main{margin:16px 0}article{padding:23px 18px;border-radius:16px}
+aside{padding:14px}.row{align-items:stretch;flex-direction:column;gap:9px}.action{text-align:center}
+nav button{padding:11px 13px}.mark{margin-right:8px}header .link{font-size:13px}h2{font-size:25px}
+}
+@media print{.noprint,button,nav,details,dialog,.action,.bar,select,footer span{display:none!important}body,article{background:white;color:#111;font-size:12pt}article{padding:0;border:none}h1{font-size:30pt}aside{break-inside:avoid}header{padding:0}}
+
+body{overflow-wrap:anywhere}
+header .link{font-weight:500}
+h1{line-height:1.12}
+.question{line-height:1.21}
+.options label{cursor:pointer;min-height:54px}
+.options label:focus-within{outline:2px solid #956623;outline-offset:2px}
+.options input:focus-visible{outline:none}
+a,button,label{touch-action:manipulation}
+details a{display:inline-block;padding:4px 0}
+.small a{color:#28583c}
+#notice{scroll-margin:16px}
+.review,.bands{list-style:none;margin:12px 0 0;padding:0}
+.review li{padding:12px 0;border-top:1px solid var(--line)}
+.review button.link{text-align:left;min-height:32px}
+.bands li{display:flex;gap:16px;align-items:center;padding:5px 8px}
+.bands span{font-variant-numeric:tabular-nums;min-width:54px}
+.bands [aria-current]{font-weight:650;background:var(--soft);border-radius:5px}
+.group{display:flex;align-items:baseline;gap:8px;margin:18px 0 0}
+.fine{margin-top:16px}
+dialog{max-height:90vh;overflow:auto}
+@media(max-width:410px){header{font-size:15px;gap:4px}header .link{font-size:12px}.mark{width:11px;height:11px;margin-right:5px}nav{gap:6px}nav button{padding:10px 12px;font-size:15px}}
+@media print{h1{font-size:26pt}footer{margin-top:14px}main{margin:12px 0}p,aside{margin:10px 0}aside{padding:10px}.score{font-size:30pt}.small{font-size:10pt}a{text-decoration:none;color:inherit}}
+</style>
+</head>
+<body>
+<header><span><i class="mark" aria-hidden="true"></i>Пауза для себе</span><button class="link" id="help">Потрібна допомога?</button></header>
+<main id="app">
+<noscript>Для проходження PHQ-9 увімкніть JavaScript або відкрийте <a href="https://multiculturalmentalhealth.ca/wp-content/uploads/2019/07/PHQ9_Ukrainian-for-Ukraine.pdf">український бланк</a>. У разі небезпеки для життя в Україні телефонуйте 103 або 112.</noscript>
+</main>
+<footer>Євген Кирбаба · психолог-практик<br><span>Відповіді залишаються в пам’яті цієї вкладки. Сторінка не передає їх на сервер чи психологу. Після оновлення сторінки вони зникають. Збережений PDF залишається на вашому пристрої.</span></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"><h2 id="dialogTitle">Підтримка</h2></dialog>
+<script>
+'use strict';
+// Переклад з оригіналу PHQ-9. Порядок і бали не змінювати.
+// Тексти рекомендацій відокремлені від опитувальника.
+const items=[
+ 'Ви відчували мало інтересу або задоволення від того, що робили.',
+ 'Ви відчували смуток, пригніченість або безнадію.',
+ 'Вам було важко заснути чи спати без пробуджень або ви спали надто багато.',
+ 'Ви відчували втому або брак енергії.',
+ 'У вас був поганий апетит або ви переїдали.',
+ 'Ви погано думали про себе, почувалися невдахою або вважали, що підвели себе чи свою родину.',
+ 'Вам було важко зосередитися, наприклад, коли ви читали газету чи дивилися телевізор.',
+ 'Ви рухалися чи говорили так повільно, що це могли помітити інші. Або, навпаки, через непосидючість чи неспокій ви рухалися значно більше, ніж зазвичай.',
+ 'Вам спадало на думку, що краще було б померти, або ви думали про те, щоб якось завдати собі шкоди.'
+];
+const choices=['Жодного дня','Кілька днів','Понад половину днів','Майже щодня'];
+const impactOptions=['Зовсім не ускладнили','Дещо ускладнили','Дуже ускладнили','Надзвичайно ускладнили'];
+const bands=[
+ [0,4,'Мінімальні прояви або їх відсутність','Якщо щось у вашому самопочутті все одно вас турбує, це достатня причина поговорити з психологом або сімейним лікарем.'],
+ [5,9,'Легкі прояви','Зверніть увагу, як довго тривають зміни. Якщо вони не минають або стає важче, обговоріть це з психологом чи сімейним лікарем.'],
+ [10,14,'Помірні прояви','Найближчими днями домовтеся про консультацію із сімейним лікарем або психіатром. З психологом чи психотерапевтом можна обговорити, яка підтримка вам зараз потрібна.'],
+ [15,19,'Виражені прояви','Зверніться до сімейного лікаря чи психіатра найближчим часом. Розкажіть, коли змінився ваш стан і що стало складніше робити. Разом ви зможете визначити подальші кроки.'],
+ [20,27,'Тяжкі прояви','Зв’яжіться з психіатром або сімейним лікарем якнайшвидше, за можливості сьогодні. Якщо складно домовитися про прийом, можна попросити близьку людину допомогти.']
+];
+const $=selector=>document.querySelector(selector);
+const app=$('#app'), modal=$('#dialog');
+const helpLink='<a class="action" href="https://howareu.com/materials/meni-potribna-dopomoha" target="_blank" rel="noopener noreferrer">Як знайти фахівця в Україні ↗</a>';
+const safety=`<aside class="safety">
+<strong>Подбайте про свою безпеку</strong>
+<p>Якщо ви можете зараз завдати собі шкоди або не впевнені, що будете в безпеці, зверніться до місцевої екстреної служби. В Україні телефонуйте <a href="tel:103">103</a> або <a href="tel:112">112</a>. Попросіть людину, якій довіряєте, побути поруч.</p>
+<p>Якщо виникали думки про смерть чи самоушкодження, зверніться сьогодні до психіатра або сімейного лікаря. Не потрібно чекати на результат тесту.</p>
+</aside>`;
+const method=`<details class="small"><summary>Про PHQ-9 та джерела</summary>
+<p>PHQ-9 (Patient Health Questionnaire-9) оцінює частоту дев’яти симптомів депресії за останні два тижні. Кожна відповідь дає від 0 до 3 балів. Сума становить від 0 до 27. Запитання про повсякденне життя до суми не входить.</p>
+<p>Опитувальник розробили Роберт Л. Шпіцер, Джанет Б. Вільямс, Курт Кренке та колеги за освітньої грантової підтримки Pfizer Inc. Відтворювати, перекладати, показувати й поширювати PHQ-9 можна без окремого дозволу. © Pfizer Inc.</p>
+<p>Для цієї сторінки запитання перекладено українською з англійського оригіналу. Формулювання відрізняються від наведеного нижче бланка. Цю вебверсію окремо не валідовано. Поради після проходження є загальними орієнтирами.</p>
+<a target="_blank" rel="noopener noreferrer" href="https://multiculturalmentalhealth.ca/wp-content/uploads/2019/07/PHQ9_Ukrainian-for-Ukraine.pdf">Український бланк і умови використання (PDF) ↗</a><br>
+<a target="_blank" rel="noopener noreferrer" href="https://www.apa.org/depression-guideline/patient-health-questionnaire.pdf">Англійський оригінал (PDF) ↗</a><br>
+<a target="_blank" rel="noopener noreferrer" href="https://cde.nlm.nih.gov/deView?tinyId=Qy_ihKG8km">Підрахунок балів · NIH ↗</a></details>`;
+let answers, impact, pos, reviewing;
+function valid(x){return Number.isInteger(x)&&x>=0&&x<=3}
+function summary(values){
+ if(values.length!==9||!Array.from(values).every(valid))throw new Error('Потрібно заповнити всі дев’ять пунктів.');
+ const score=values.reduce((a,b)=>a+b,0);
+ return {score,band:bands.find(([min,max])=>score>=min&&score<=max),risk:values[8]>0};
+}
+function on(id,fn){document.getElementById(id).onclick=fn}
+function render(html){
+ app.innerHTML='<article>'+html+'</article>';
+ const title=$('article .safety')||$('h1');title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0);
+}
+function popup(title,body,erase=false){
+ modal.innerHTML='<h2 id="dialogTitle">'+title+'</h2>'+body+'<div class="row"><button id="close">Повернутися</button>'+(erase?'<button id="erase" class="primary">Очистити відповіді</button>':'')+'</div>';
+ on('close',()=>modal.close());
+ if(erase)on('erase',()=>{modal.close();reset()});
+ modal.showModal()
+}
+on('help',()=>popup('Де отримати допомогу',safety+helpLink));
+function exitForm(){popup('Завершити проходження?','<p>Ви повернетеся на початок. Усі введені відповіді буде видалено.</p>',true)}
+function reset(){answers=Array(9).fill(null);pos=0;impact=null;reviewing=false;home()}
+function home(){
+ const resumed=answers.some(valid);
+ render(`<div class="small">PHQ-9 · Для дорослих · 2–3 хвилини</div>
+ <h1>Чи є в мене ознаки депресії?</h1>
+ <p>Як змінилися ваш настрій, сон і сили останнім часом? Дев’ять коротких запитань допоможуть помітити, що вас турбує і як часто це відбувається.</p>
+ <aside><strong>Перед початком</strong>
+ <p>Згадайте останні два тижні, включно із сьогоднішнім днем. Для кожного пункту оберіть одну відповідь. Ви можете повернутися назад або зупинитися будь-коли.</p>
+ <p class="small">Це скринінг. Діагноз встановлює лікар. Якщо зараз є загроза життю, зверніться по екстрену допомогу. В Україні телефонуйте <a href="tel:103">103</a> або <a href="tel:112">112</a>.</p></aside>
+ <div class="row"><button id="start" class="primary">${resumed?'Продовжити':'Почати тест'} →</button>
+ ${resumed?'<button id="clear" class="link">Очистити відповіді</button>':''}</div>${method}`);
+ on('start',question); if(resumed)on('clear',exitForm)
+}
+function question(){
+ const extra=pos===9, last=pos===8;
+ const initial=extra?impact:answers[pos];
+ function needsImpactAfterEdit(){return reviewing&&!extra&&initial===0&&answers[pos]>0&&summary(answers).score===answers[pos]&&!valid(impact)}
+ const title=extra?'Наскільки ці труднощі ускладнили вашу роботу, домашні справи чи спілкування з іншими людьми?':items[pos];
+ const hint=extra?'Ця відповідь не додає балів. Її можна пропустити.':'Як часто це турбувало вас за останні два тижні?';
+ render(`<div class="small" id="status"></div>
+ <progress max="9" aria-label="Кількість відповідей на дев’ять запитань"></progress>
+ <div class="small">${extra?'Додаткове запитання · За бажанням':'Запитання '+(pos+1)+' із 9'}</div>
+ <h1 class="question" id="prompt">${title}</h1>
+ <p class="small" id="hint">${hint}</p>
+ <div class="options" role="radiogroup" aria-labelledby="prompt" aria-describedby="hint"></div>
+ <div role="alert" id="notice"></div>
+ <nav><button id="prev">${reviewing?'Скасувати':'← Назад'}</button><button class="primary" id="next" disabled>Далі →</button></nav>
+ ${extra?'<button class="link" id="skip">Пропустити запитання</button><br>':''}
+ <button id="quit" class="link">Завершити й очистити</button>`);
+ const options=extra?impactOptions:choices;
+ options.forEach((labelText,i)=>{
+  const label=document.createElement('label'), radio=document.createElement('input');
+  radio.type='radio';radio.name='response'+pos;radio.autocomplete='off';radio.value=String(i);radio.checked=(extra?impact:answers[pos])===i;
+  radio.onchange=()=>{
+   if(extra)impact=i;else answers[pos]=i;
+   refresh();
+   if(last&&i>0)$('#notice').scrollIntoView({block:'nearest'});
+  };
+  label.append(radio,document.createTextNode(labelText));$('.options').append(label)
+ });
+ function refresh(){
+  const n=answers.filter(valid).length;
+  $('#status').textContent='PHQ-9 · Відповідей '+n+' із 9';
+  $('progress').value=n;
+  $('#next').disabled=!valid(extra?impact:answers[pos]);
+  const goToResult=extra||(reviewing&&!needsImpactAfterEdit())||(last&&n===9&&answers.every(v=>v===0));
+  $('#next').textContent=goToResult?'Результат →':'Далі →';
+  $('#notice').innerHTML=(last||extra)&&answers[8]>0?safety:'';
+ }
+ refresh();
+ on('quit',exitForm);
+ on('prev',()=>{
+  if(reviewing){if(extra)impact=initial;else answers[pos]=initial;report();return}
+  if(pos===0)home();else{pos--;question()}
+ });
+ on('next',()=>{
+  if(!valid(extra?impact:answers[pos]))return;
+  if(needsImpactAfterEdit()){reviewing=false;pos=9;question();return}
+  if(reviewing||extra){report();return}
+  if(last){
+   if(summary(answers).score===0){report();return}
+  }
+  pos++;question();
+ });
+ if(extra)on('skip',()=>{impact=null;report()})
+}
+function edit(index){reviewing=true;pos=index;question()}
+function report(){
+ const {score,band,risk}=summary(answers);
+ const [low,high,title,tip]=band;
+ if(score===0)impact=null;
+ reviewing=false;
+ const extraAdvice=(impact>=2&&score<10&&!risk)?'Ви зазначили, що вам суттєво важче виконувати повсякденні справи. Навіть за невисокого бала варто найближчим часом обговорити це з сімейним лікарем або психологом.':tip;
+ const nextStep=risk?'Ось як можна почати розмову з лікарем. «Мені зараз важко. У мене виникали думки про смерть або самоушкодження. Мені потрібна допомога сьогодні».':extraAdvice;
+ const impactLine=valid(impact)?'<p><strong>Наскільки ці труднощі ускладнили ваші повсякденні справи?</strong><br>«'+impactOptions[impact]+'»</p>':'';
+ const scale=bands.map(([min,max,caption])=>'<li'+(min===low?' aria-current="true"':'')+'><span>'+min+'–'+max+'</span>'+caption+'</li>').join('');
+ const list=items.map((item,i)=>'<li>'+item+'<br><button class="link" id="edit'+i+'" aria-label="Змінити відповідь на пункт '+(i+1)+'">'+choices[answers[i]]+' · Змінити</button></li>').join('');
+ const date=new Date().toLocaleDateString('uk-UA',{year:'numeric',month:'long',day:'numeric'});
+ render(`<div class="small">PHQ-9 · Симптоми депресії за два тижні · ${date}</div>
+ ${risk?safety:''}
+ <h1 class="question">${title}</h1>
+ <div class="group"><span class="score">${score}</span> із 27 балів</div>
+ <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><i style="left:${(score+.5)/28*100}%"></i></div>
+ <p class="small">Ваш діапазон становить ${low}–${high} балів. Це орієнтовна оцінка симптомів. Діагноз за нею не встановлюють.</p>
+ ${impactLine}
+ <aside><strong>Що можна зробити далі</strong><p>${nextStep}</p>${helpLink}</aside>
+ <p class="small">Звернутися по підтримку можна за будь-якого результату. Якщо є безпосередня загроза життю, в Україні телефонуйте <a href="tel:103">103</a> або <a href="tel:112">112</a>.</p>
+ <div class="row noprint"><button class="primary" id="print">Друк або PDF</button><button id="clear">Очистити й завершити</button></div>
+ <details class="small"><summary>Як розраховано результат</summary><p>Сума за 9 пунктами становить ${answers.join(' + ')} = ${score}. Додаткове запитання не впливає на результат.</p><ul class="bands">${scale}</ul></details>
+ <details><summary>Переглянути або змінити відповіді</summary><ol class="review">${list}</ol>
+ ${score>0?'<button class="link" id="editImpact">Змінити або додати відповідь про повсякденні справи</button>':''}</details>
+ ${method}`);
+ on('print',()=>window.print());on('clear',reset);
+ items.forEach((_,i)=>on('edit'+i,()=>edit(i)));
+ if(score>0)on('editImpact',()=>edit(9))
+}
+reset();
+window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
+</script>
+</body>
+</html>
