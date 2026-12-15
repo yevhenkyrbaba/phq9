@@ -86,6 +86,19 @@ details a{display:inline-block;padding:4px 0}
 dialog{max-height:90vh;overflow:auto}
 @media(max-width:410px){header{font-size:15px;gap:4px}header .link{font-size:12px}.mark{width:11px;height:11px;margin-right:5px}nav{gap:6px}nav button{padding:10px 12px;font-size:15px}}
 @media print{h1{font-size:26pt}footer{margin-top:14px}main{margin:12px 0}p,aside{margin:10px 0}aside{padding:10px}.score{font-size:30pt}.small{font-size:10pt}a{text-decoration:none;color:inherit}}
+
+.finding{margin-top:18px}
+.observed{font-size:15px;color:#415747;margin:0 0 20px}
+.plan h2{font:650 20px/1.35 system-ui,sans-serif;margin:0 0 10px;letter-spacing:-.015em}
+.referral{margin-top:16px;padding-top:16px;border-top:1px solid #c7d1c0}
+.referral p{margin:0 0 10px}
+.referral p:last-child{margin-bottom:0}
+.reach{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0 12px}
+.reach .action{text-align:center;flex:1 1 142px;font-size:16px;font-weight:600;padding:11px}
+.reach a.primary:hover{background:#1b412d}
+.printContacts{display:none}
+@media(max-width:410px){.reach .action{flex-basis:100%}.plan h2{font-size:18px}.finding{margin-top:16px}}
+@media print{.printContacts{display:block}.reach{display:none}.referral{padding-top:8px;margin-top:8px}.plan h2{font-size:14pt}.observed{font-size:11pt}}
 </style>
 </head>
 <body>
@@ -106,22 +119,92 @@ const items=[
  'Ви відчували втому або брак енергії.',
  'У вас був поганий апетит або ви переїдали.',
  'Ви погано думали про себе, почувалися невдахою або вважали, що підвели себе чи свою родину.',
- 'Вам було важко зосередитися, наприклад, коли ви читали газету чи дивилися телевізор.',
+ 'Вам було важко зосередитися, наприклад, коли ви читали книжку чи статтю або дивилися телепередачу чи відео на YouTube.',
  'Ви рухалися чи говорили так повільно, що це могли помітити інші. Або, навпаки, через непосидючість чи неспокій ви рухалися значно більше, ніж зазвичай.',
  'Вам спадало на думку, що краще було б померти, або ви думали про те, щоб якось завдати собі шкоди.'
 ];
 const choices=['Жодного дня','Кілька днів','Понад половину днів','Майже щодня'];
-const impactOptions=['Зовсім не ускладнили','Дещо ускладнили','Дуже ускладнили','Надзвичайно ускладнили'];
+const impactOptions=['Не стало важче','Стало трохи важче','Стало значно важче','Стало надзвичайно важко'];
 const bands=[
- [0,4,'Мінімальні прояви або їх відсутність','Якщо щось у вашому самопочутті все одно вас турбує, це достатня причина поговорити з психологом або сімейним лікарем.'],
- [5,9,'Легкі прояви','Зверніть увагу, як довго тривають зміни. Якщо вони не минають або стає важче, обговоріть це з психологом чи сімейним лікарем.'],
- [10,14,'Помірні прояви','Найближчими днями домовтеся про консультацію із сімейним лікарем або психіатром. З психологом чи психотерапевтом можна обговорити, яка підтримка вам зараз потрібна.'],
- [15,19,'Виражені прояви','Зверніться до сімейного лікаря чи психіатра найближчим часом. Розкажіть, коли змінився ваш стан і що стало складніше робити. Разом ви зможете визначити подальші кроки.'],
- [20,27,'Тяжкі прояви','Зв’яжіться з психіатром або сімейним лікарем якнайшвидше, за можливості сьогодні. Якщо складно домовитися про прийом, можна попросити близьку людину допомогти.']
+ [0,4,'Мінімальні прояви або їх відсутність'],
+ [5,9,'Легкі депресивні симптоми'],
+ [10,14,'Помірні депресивні симптоми'],
+ [15,19,'Виражені депресивні симптоми'],
+ [20,27,'Тяжкі депресивні симптоми']
 ];
+const contacts={
+ telegram:'https://t.me/yevhenkyrbaba',
+ whatsapp:'https://wa.me/380634001819',
+ map:'https://nszu.gov.ua/dashboards/nadavaci-medicnoyi-dopomogi-za-napriamom-psixologic'
+};
+function outside(url,label,style=''){
+ return '<a class="action '+style+'" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
+}
+const psychiatrist=`<div class="referral">
+ <p><b>Як знайти психіатра в Україні</b></p>
+ <p>Звернутися до психіатра можна без направлення. Зателефонуйте до контакт-центру НСЗУ <a href="tel:1677">16-77</a> і запитайте, де поруч можна безоплатно отримати консультацію психіатра.</p>
+ <div class="reach"><a class="action primary" href="tel:1677">НСЗУ · 16-77</a>${outside(contacts.map,'Карта закладів')}</div>
+ <p class="small">16-77 допомагає знайти заклад. За безпосередньої небезпеки в Україні телефонуйте <a href="tel:103">103</a> або <a href="tel:112">112</a>.</p>
+</div>`;
+const practice=`<div class="referral">
+ <p><b>Хочете обговорити свій стан?</b></p>
+ <p>Я Євген Кирбаба, психолог-практик. Якщо хочете разом розібратися, що вас турбує, напишіть мені для запису на консультацію.</p>
+ <div class="reach">${outside(contacts.telegram,'Telegram','primary')}${outside(contacts.whatsapp,'WhatsApp')}</div>
+ <p class="small noprint">У чаті можна домовитися про консультацію. Результат тесту не надсилається. Чат не призначений для екстреної допомоги.</p>
+ <p class="printContacts">Telegram @yevhenkyrbaba · WhatsApp +380 63 400 18 19</p>
+</div>`;
+const areas=[
+ 'менше інтересу чи задоволення від справ',
+ 'смуток, пригніченість або безнадія',
+ 'зміни сну',
+ 'втома або брак енергії',
+ 'зміни апетиту',
+ 'негативні думки про себе',
+ 'труднощі із зосередженням',
+ 'сповільненість рухів чи мовлення або неспокій',
+ 'думки про смерть або самоушкодження'
+];
+function observed(values){
+ const high=Math.max(...values);
+ if(high===0)return '';
+ const topics=areas.filter((_,i)=>values[i]===high);
+ if(topics.length>3)return '<details class="small"><summary>Що турбувало вас найчастіше?</summary><p><b>'+choices[high]+'</b> — '+topics.join(' · ')+'.</p></details>';
+ return '<p class="observed"><b>'+choices[high]+'</b> — '+topics.join(' · ')+'.</p>';
+}
+function meaning(score,impact){
+ if(score===0)return 'За останні два тижні ви не відзначили жодного з дев’яти симптомів, про які запитує PHQ-9.';
+ const message=score<5?'За вашими відповідями загальна вираженість симптомів мінімальна.':
+ score<10?'Ви помітили окремі ознаки, які можуть виникати при депресії.':
+ score<15?'Ваші відповіді свідчать про помірну вираженість симптомів упродовж останніх двох тижнів. З’ясувати їхню причину допоможе розмова з лікарем.':
+ score<20?'За останні два тижні ви відзначили виражені симптоми. Варто найближчим часом обговорити з лікарем, яка допомога вам потрібна.':
+ 'Багато з перелічених симптомів турбували вас часто. За такого результату важливо якнайшвидше отримати медичну оцінку.';
+ const effect=[
+ 'Ви зазначили, що ці зміни не заважали вам працювати, займатися домашніми справами чи спілкуватися.',
+ 'За вашими словами, через ці зміни стало трохи складніше працювати, займатися домашніми справами чи спілкуватися.',
+ 'Ви зазначили, що через ці зміни вам стало суттєво важче виконувати звичні справи або спілкуватися.',
+ 'Ви зазначили, що виконувати звичні справи або спілкуватися стало надзвичайно важко.'
+ ];
+ return message+(valid(impact)?' '+effect[impact]:'');
+}
+// Допомога залежить і від повсякденного функціонування. Пункт 9 має пріоритет.
+function guidance({score,risk},impact){
+ if(risk)return ['Як попросити про допомогу сьогодні','Можна почати зі слів «Мені важко. За останні два тижні в мене виникали думки про смерть або самоушкодження. Я хочу поговорити про це сьогодні».',psychiatrist];
+ if(score>=20||impact===3)return ['Зверніться до психіатра якнайшвидше','Якщо можливо, зв’яжіться з психіатром сьогодні. Якщо швидко потрапити на прийом не вдається, зверніться до сімейного лікаря. Можна попросити близьку людину допомогти із записом.',psychiatrist];
+ if(score>=15||impact===2)return ['Заплануйте консультацію найближчими днями',impact===2&&score<10?
+ 'Навіть за невисокого бала те, наскільки важко вам даються повсякденні справи, має значення. Зверніться до сімейного лікаря або психіатра. Розкажіть, що саме стало складніше і коли це почалося.':
+ 'Домовтеся про прийом у психіатра або сімейного лікаря. Згадайте, коли почалися зміни, що допомагає і що погіршує самопочуття. Візьміть із собою цей підсумок, якщо вам так зручніше.',psychiatrist];
+ if(score>=10)return ['Варто поговорити з лікарем','Найближчими днями запишіться до сімейного лікаря або психіатра. Обговоріть, як змінилося ваше самопочуття. Психолог може додатково допомогти впоратися з труднощами у повсякденному житті.',psychiatrist];
+ if(impact===1)return ['Можна звернутися до психолога вже зараз','Оскільки ви вже відчуваєте труднощі у повсякденному житті, варто обговорити їх із психологом. Якщо симптоми тривають або посилюються, зверніться також до сімейного лікаря.',practice];
+ if(score>=5)return [
+  impact===0?'Що робити зараз?':'Зверніть увагу на повсякденні справи',
+  (impact===0?'Сам по собі цей бал не означає, що вам потрібно терміново звертатися до психіатра.':'Якщо симптоми заважають працювати, спілкуватися чи дбати про себе, обговоріть це з психологом або сімейним лікарем. ')+
+  (impact===0?' Звертайте увагу на свій настрій, сон і рівень енергії. За два тижні можна повторити PHQ-9.':'Якщо ні, поспостерігайте за самопочуттям і повторіть PHQ-9 за два тижні.')+
+  ' Якщо стан не поліпшується, зверніться до сімейного лікаря. Якщо стає гірше, зверніться раніше.',practice];
+ return ['Чи потрібно щось робити?', 'Сам по собі цей результат не вказує на потребу в термінових діях. Якщо щось у самопочутті вас турбує, ви можете звернутися до психолога незалежно від кількості балів. Якщо зміни тривають або стає гірше, поговоріть із сімейним лікарем.',practice];
+}
 const $=selector=>document.querySelector(selector);
 const app=$('#app'), modal=$('#dialog');
-const helpLink='<a class="action" href="https://howareu.com/materials/meni-potribna-dopomoha" target="_blank" rel="noopener noreferrer">Як знайти фахівця в Україні ↗</a>';
+
 const safety=`<aside class="safety">
 <strong>Подбайте про свою безпеку</strong>
 <p>Якщо ви можете зараз завдати собі шкоди або не впевнені, що будете в безпеці, зверніться до місцевої екстреної служби. В Україні телефонуйте <a href="tel:103">103</a> або <a href="tel:112">112</a>. Попросіть людину, якій довіряєте, побути поруч.</p>
@@ -152,7 +235,7 @@ function popup(title,body,erase=false){
  if(erase)on('erase',()=>{modal.close();reset()});
  modal.showModal()
 }
-on('help',()=>popup('Де отримати допомогу',safety+helpLink));
+on('help',()=>popup('Де отримати допомогу',safety+psychiatrist));
 function exitForm(){popup('Завершити проходження?','<p>Ви повернетеся на початок. Усі введені відповіді буде видалено.</p>',true)}
 function reset(){answers=Array(9).fill(null);pos=0;impact=null;reviewing=false;home()}
 function home(){
@@ -171,7 +254,7 @@ function question(){
  const extra=pos===9, last=pos===8;
  const initial=extra?impact:answers[pos];
  function needsImpactAfterEdit(){return reviewing&&!extra&&initial===0&&answers[pos]>0&&summary(answers).score===answers[pos]&&!valid(impact)}
- const title=extra?'Наскільки ці труднощі ускладнили вашу роботу, домашні справи чи спілкування з іншими людьми?':items[pos];
+ const title=extra?'Наскільки через це вам стало важче працювати, виконувати домашні справи чи спілкуватися з іншими людьми?':items[pos];
  const hint=extra?'Ця відповідь не додає балів. Її можна пропустити.':'Як часто це турбувало вас за останні два тижні?';
  render(`<div class="small" id="status"></div>
  <progress max="9" aria-label="Кількість відповідей на дев’ять запитань"></progress>
@@ -222,27 +305,29 @@ function question(){
 }
 function edit(index){reviewing=true;pos=index;question()}
 function report(){
- const {score,band,risk}=summary(answers);
- const [low,high,title,tip]=band;
+ const result=summary(answers);
+ const {score,band,risk}=result;
+ const [low,high,title]=band;
  if(score===0)impact=null;
  reviewing=false;
- const extraAdvice=(impact>=2&&score<10&&!risk)?'Ви зазначили, що вам суттєво важче виконувати повсякденні справи. Навіть за невисокого бала варто найближчим часом обговорити це з сімейним лікарем або психологом.':tip;
- const nextStep=risk?'Ось як можна почати розмову з лікарем. «Мені зараз важко. У мене виникали думки про смерть або самоушкодження. Мені потрібна допомога сьогодні».':extraAdvice;
- const impactLine=valid(impact)?'<p><strong>Наскільки ці труднощі ускладнили ваші повсякденні справи?</strong><br>«'+impactOptions[impact]+'»</p>':'';
+ const [headline,advice,contactsPanel]=guidance(result,impact);
+ const finding=risk?'Ваш результат PHQ-9':score===0?'Симптомів за PHQ-9 не відзначено':score<5?'Мінімальні депресивні симптоми':title;
  const scale=bands.map(([min,max,caption])=>'<li'+(min===low?' aria-current="true"':'')+'><span>'+min+'–'+max+'</span>'+caption+'</li>').join('');
  const list=items.map((item,i)=>'<li>'+item+'<br><button class="link" id="edit'+i+'" aria-label="Змінити відповідь на пункт '+(i+1)+'">'+choices[answers[i]]+' · Змінити</button></li>').join('');
  const date=new Date().toLocaleDateString('uk-UA',{year:'numeric',month:'long',day:'numeric'});
- render(`<div class="small">PHQ-9 · Симптоми депресії за два тижні · ${date}</div>
- ${risk?safety:''}
- <h1 class="question">${title}</h1>
+ const plan=`<aside class="plan"><h2>${headline}</h2><p>${advice}</p>${contactsPanel}</aside>`;
+ render(`<div class="small">PHQ-9 · Підсумок за два тижні · ${date}</div>
+ ${risk?safety+plan:''}
+ <h1 class="question">${finding}</h1>
  <div class="group"><span class="score">${score}</span> із 27 балів</div>
  <div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><i style="left:${(score+.5)/28*100}%"></i></div>
- <p class="small">Ваш діапазон становить ${low}–${high} балів. Це орієнтовна оцінка симптомів. Діагноз за нею не встановлюють.</p>
- ${impactLine}
- <aside><strong>Що можна зробити далі</strong><p>${nextStep}</p>${helpLink}</aside>
- <p class="small">Звернутися по підтримку можна за будь-якого результату. Якщо є безпосередня загроза життю, в Україні телефонуйте <a href="tel:103">103</a> або <a href="tel:112">112</a>.</p>
+ <p class="finding">${risk?'Сума балів не показує, чи ви зараз у безпеці. Думки про смерть або самоушкодження важливо обговорити з лікарем сьогодні за будь-якої суми балів.':meaning(score,impact)}</p>
+ ${observed(answers)}
+ ${risk?'':plan}
+ <p class="small">PHQ-9 показує, як часто виникали симптоми. Діагноз встановлює лікар після бесіди.${!risk&&score<10&&!(impact>=2)?' Якщо життю загрожує небезпека, в Україні телефонуйте <a href="tel:103">103</a> або <a href="tel:112">112</a>.':''}</p>
  <div class="row noprint"><button class="primary" id="print">Друк або PDF</button><button id="clear">Очистити й завершити</button></div>
- <details class="small"><summary>Як розраховано результат</summary><p>Сума за 9 пунктами становить ${answers.join(' + ')} = ${score}. Додаткове запитання не впливає на результат.</p><ul class="bands">${scale}</ul></details>
+ <details class="small"><summary>Як розраховано результат і що означають бали?</summary><p>Кожен із дев’яти пунктів дає від 0 до 3 балів залежно від частоти симптому. Що більше проявів і що частіше вони виникали, то вища сума. Відповідь про щоденні справи допомагає обрати наступний крок і не змінює суму.</p>
+ <p>Ваш підрахунок — ${answers.join(' + ')} = ${score}. Результат належить до діапазону ${low}–${high} балів.</p><ul class="bands">${scale}</ul></details>
  <details><summary>Переглянути або змінити відповіді</summary><ol class="review">${list}</ol>
  ${score>0?'<button class="link" id="editImpact">Змінити або додати відповідь про повсякденні справи</button>':''}</details>
  ${method}`);
@@ -250,6 +335,7 @@ function report(){
  items.forEach((_,i)=>on('edit'+i,()=>edit(i)));
  if(score>0)on('editImpact',()=>edit(9))
 }
+
 reset();
 window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
 </script>
