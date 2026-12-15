@@ -257,14 +257,12 @@ function question(){
  const hint=extra?'':'<p class="small" id="hint">Як часто це турбувало вас за попередні два тижні?</p>';
  render(`<div class="small" id="status"></div>
  <progress max="9" aria-label="Кількість відповідей на дев’ять запитань"></progress>
- <div class="small">${extra?'Додаткове запитання · За бажанням':'Запитання '+(pos+1)+' із 9'}</div>
+ <div class="small">${extra?'Додаткове запитання':'Запитання '+(pos+1)+' із 9'}</div>
  <h1 class="question" id="prompt">${title}</h1>
  ${hint}
  <div class="options" role="radiogroup" aria-labelledby="prompt"${extra?'':' aria-describedby="hint"'}></div>
  <div role="alert" id="notice"></div>
- <nav><button id="prev">${reviewing?'Скасувати':'← Назад'}</button><button class="primary" id="next" disabled>Далі →</button></nav>
- ${extra?'<button class="link" id="skip">Пропустити запитання</button><br>':''}
- <button id="quit" class="link">Завершити й очистити</button>`);
+ <nav><button id="prev">${reviewing?'Скасувати':'← Назад'}</button><button class="primary" id="next" disabled>Далі →</button></nav>`);
  const options=extra?impactOptions:choices;
  options.forEach((labelText,i)=>{
   const label=document.createElement('label'), radio=document.createElement('input');
@@ -286,7 +284,6 @@ function question(){
   $('#notice').innerHTML=(last||extra)&&answers[8]>0?safety:'';
  }
  refresh();
- on('quit',exitForm);
  on('prev',()=>{
   if(reviewing){if(extra)impact=initial;else answers[pos]=initial;report();return}
   if(pos===0)home();else{pos--;question()}
@@ -300,7 +297,6 @@ function question(){
   }
   pos++;question();
  });
- if(extra)on('skip',()=>{impact=null;report()})
 }
 function edit(index){reviewing=true;pos=index;question()}
 function report(){
@@ -328,7 +324,7 @@ function report(){
  <details class="small"><summary>Як розраховано результат і що означають бали?</summary><p>Кожен із дев’яти пунктів дає від 0 до 3 балів залежно від частоти симптому. Що більше проявів і що частіше вони виникали, то вища сума. Відповідь про щоденні справи допомагає обрати наступний крок і не змінює суму.</p>
  <p>Ваш підрахунок — ${answers.join(' + ')} = ${score}. Результат належить до діапазону ${low}–${high} балів.</p><ul class="bands">${scale}</ul></details>
  <details><summary>Переглянути або змінити відповіді</summary><ol class="review">${list}</ol>
- ${score>0?'<button class="link" id="editImpact">Змінити або додати відповідь про повсякденні справи</button>':''}</details>
+ ${score>0?'<button class="link" id="editImpact">Змінити відповідь про повсякденні справи</button>':''}</details>
  ${method}`);
  on('print',()=>window.print());on('clear',reset);
  items.forEach((_,i)=>on('edit'+i,()=>edit(i)));
